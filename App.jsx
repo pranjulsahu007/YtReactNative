@@ -4,14 +4,18 @@ import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 const App = () => {
-
  
-
-
+  const style = { 
+      container: {
+         width:"100%"
+         height:"100%"
+         backgroundColor:"red"
+      }
+  }
 
   return (
 
-    <SafeAreaView style={{width:"100%", height:"100% ", backgroundColor:"red"}}>
+    <SafeAreaView style={style.container}>
       <Text style={{color:"white",fontSize:"20",fontWeight:"bold"}}>Hello bhaiyon!!!</Text>
 
 
@@ -28,9 +32,6 @@ const App = () => {
     </SafeAreaView>
   )
 }
-
-//background-color (kebab case)
-//backgroundColor //camel case
 
 export default App
 
