@@ -1,5 +1,5 @@
 //rnfes
-import { StyleSheet, Text, View , Image, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, View , Image, TouchableOpacity, Pressable } from 'react-native'
 import React from 'react'
 
 const App = () => {
@@ -12,13 +12,12 @@ const App = () => {
           source={{uri:"https://theeburgerdude.com/vegan-chocolate-chunk-cookies/"}}
           styles= {{width:200, height:300}}/>
 
-    <Button title='Press me'> </Button>//not preferred
+     <Pressable style={{padding:10 , backgroundColor:"yellow"}}>
+      <Text> Press Me </Text>
+     </Pressable>
 
 
-    <TouchableOpacity style={padding:10, backgroundColor:"green"} OnPress={()=>Alert.alert("pressed")}>
-
-       <Text>BUTTON</Text>
-    </TouchableOpacity>
+    
     </View>
   )
 }
