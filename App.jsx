@@ -1,66 +1,34 @@
-//rnfes
-import { StyleSheet, Text, View , Image, TouchableOpacity, Pressable } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
 
 const App = () => {
+ const theme = useColorScheme()
+ //console.log(theme,"theme")
+ const isDarkMode = theme ==='dark';
  
+ const backgroundColor= isDarkMode ? "black":"white";
+ const textColor= isDarkMode ? "white":"black";
 
   return (
-
-    <SafeAreaView style={style.container}>
-      <Text style={styles.text}>Hello bhaiyon!!!</Text>
-
-
-      <Image 
-          source={{uri:"https://theeburgerdude.com/vegan-chocolate-chunk-cookies/"}}
-          styles= {{width:200, height:300}}/>
-
-     <Pressable style={styles.button}>
-      <Text style={styles.buttontext}> Press Me </Text>
-     </Pressable>
-
-
-    
-    </SafeAreaView>
+    <View style={[styles.container,{backgroundColor:backgroundColor}]}>
+      <Text styles={[styles.text, {color: textColor}]}>App</Text>
+    </View>
   )
 }
 
 export default App
 
 const styles = StyleSheet.create({
-
-  container: {
-         width:"100%",
-         height:"100%",
-         backgroundColor:"#ffffff"
-         padding:20,
-         gap:10,
-      }
-  text: {
-        color:"Black",
-        fondSize:20,
-        fontWeight:"bold",
-  }
-  button:{
-         padding:"10",
-         backgroundColor:"#666",
-         width:100,
-         padding:10,
-         //paddingHorizontal:10
-         justifyContent:"center" ,
-         alignItems:"center",
-         marginTop:10
-         borderRadius:50,
-         borderWidth:6,
-         borderColor:"red"
-
-  }
-  buttontext: {
-   color:"white",
-   fontWeight:"400",
-   fontSize:16,
-
-  }
+ container:{
+  flex:1,
+  justifyContent:"center",
+  alignItems:"center",
+  
+ }
+ text:{
+  color:"white",
+  fontSize:20,
+  fontWeight:"bold",
+ }
 
 })
