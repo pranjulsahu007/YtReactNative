@@ -1,11 +1,18 @@
 //rnfes
 import { StyleSheet, Text, View , Image, TouchableOpacity, Pressable } from 'react-native'
 import React from 'react'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const App = () => {
+
+ 
+
+
+
   return (
-    <View>
-      <Text>Hello bhaiyon!!!</Text>
+
+    <SafeAreaView style={{width:"100%", height:"100% ", backgroundColor:"red"}}>
+      <Text style={{color:"white",fontSize:"20",fontWeight:"bold"}}>Hello bhaiyon!!!</Text>
 
 
       <Image 
@@ -18,9 +25,12 @@ const App = () => {
 
 
     
-    </View>
+    </SafeAreaView>
   )
 }
+
+//background-color (kebab case)
+//backgroundColor //camel case
 
 export default App
 
