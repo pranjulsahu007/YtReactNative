@@ -5,26 +5,19 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 const App = () => {
  
-  const style = { 
-      container: {
-         width:"100%"
-         height:"100%"
-         backgroundColor:"red"
-      }
-  }
 
   return (
 
     <SafeAreaView style={style.container}>
-      <Text style={{color:"white",fontSize:"20",fontWeight:"bold"}}>Hello bhaiyon!!!</Text>
+      <Text style={styles.text}>Hello bhaiyon!!!</Text>
 
 
       <Image 
           source={{uri:"https://theeburgerdude.com/vegan-chocolate-chunk-cookies/"}}
           styles= {{width:200, height:300}}/>
 
-     <Pressable style={{padding:10 , backgroundColor:"yellow"}}>
-      <Text> Press Me </Text>
+     <Pressable style={styles.button}>
+      <Text style={styles.buttontext}> Press Me </Text>
      </Pressable>
 
 
@@ -35,4 +28,39 @@ const App = () => {
 
 export default App
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+
+  container: {
+         width:"100%",
+         height:"100%",
+         backgroundColor:"#ffffff"
+         padding:20,
+         gap:10,
+      }
+  text: {
+        color:"Black",
+        fondSize:20,
+        fontWeight:"bold",
+  }
+  button:{
+         padding:"10",
+         backgroundColor:"#666",
+         width:100,
+         padding:10,
+         //paddingHorizontal:10
+         justifyContent:"center" ,
+         alignItems:"center",
+         marginTop:10
+         borderRadius:50,
+         borderWidth:6,
+         borderColor:"red"
+
+  }
+  buttontext: {
+   color:"white",
+   fontWeight:"400",
+   fontSize:16,
+
+  }
+
+})
