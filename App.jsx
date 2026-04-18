@@ -1,76 +1,62 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 
+const dummy = [
+  { id: 1, name: "Muskan", email: "muskan123", image: "imgaddress" }
+
+]
+
+
 const App = () => {
   return (
-    <ScrollView 
-     
-    contentContainerStyle={{gap:10}}//used for gap in scrollview
-     style={styles.container}>
-      <view style={styles.box1}></view>
-      <view style={styles.box2}></view>
-      <view style={styles.box3}></view>
+    <View style={styles.container}>
+
+      <FlatList
+        data={dummy}
+        renderItem={({ item }) => (
+          <view style={styles.card}>
+            <image style={{ width: 40, height: 40, borderRadius: 50 }} source={{ uri:}} />
+            <view style={{ alignItems: "center", justifyContent: "center" }}>
+              <text>naam</text>
+              <text>email</text>
+            </view>
+          </view>
 
 
-      /*<view style={styles.box1}></view>
-      <view style={styles.box2}></view>
-      <view style={styles.box3}></view>
-      <view style={styles.box1}></view>
-      <view style={styles.box2}></view>
-      <view style={styles.box3}></view>
-      <view style={styles.box1}></view>
-      <view style={[{styles.box2},{backgroundColor:"purple"}] }></view>
-      <view style={styles.box3}></view>
-       <view style={[{styles.box2},{backgroundColor:"skyblue"}]}>*/
+        )}
+
+        keyExtractor={item=>item.id}
+        ItemSeperatorComponent={<View Style={{height:10}}/>}
+        numColumns={3}
+        columnWrapperStyle={{gap:10,justifyContent:"space-evenly"}}
+        //extraData={} (when you wish that any change in this data renders flatlist again)
+        //horizontal
+      />
 
 
-        </view>
+
       <Text>App</Text>
-    </ScrollView>
+    </View>
   )
 }
 
 export default App
 
 const styles = StyleSheet.create({
-  container:{
-    flex:1,
-    backgroundColor:"black",
-    flexDirection:"column",
-    justifyContent:"center",
-    //justifyContent:"space-between",
-    //justifyContent:"space-around",
-    //justifyContent:"space-evenly",
-    //alignItems:"center"(yeh wrapper pr kaam nhi krta instead use alignContent)
-    alignContent:"center"//all properties of alignitems
-    //alignItems:"stretch" (if height not in 1 box)
-    flexWrap:"wrap"//taaki shrinkin krke fit naa kre yeh
-    //gap:10 (scrollview mein nhi chlta)
-    
-  },
-//understanding flex
-  box1:{
-    width:80,
-    height:80,
-   
-    backgroundColor:"red",
-    flexDirection:"row",
-    borderRadius:50,
-   // alignSelf:"flex-start"//parent ki property overwrite krdeta
-  },
-  box2:{
-      width:80,
-    height:80,
-     borderRadius:50,
-    //backgroundColor:"yellow",
-    //flexGrow:1 same functionality can be achieved by flex,
-  },
-  box3:{
-      width:80,
-    height:80,
-    borderRadius:50,
-    backgroundColor:"green",
-  },
+  container: {
+    width: "100%",
+    height: "100%",
+    backgroundColor: "#dadada"
+  paddingVertical: 10,
+    paddingHorizontal: 20,
+    card: {
+      width: "100",
+      height: "100",
+      backgroundColor: "#dadada",
+      borderRadius: 10,
+      padding: 5,
+      alignItems: "center",
+      justifyContent: "center"
+    }
 
-
-})
+  })
